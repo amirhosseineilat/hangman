@@ -1,10 +1,9 @@
-
 from pathlib import Path
 from random import choice
 
 
 class Game:
-    def __init__(self):
+    def __init__(self) -> None:
         self.data = Path("hangman.txt").read_text().split("\n")
         self.answer = choice(self.data)
         self.letters = set()
@@ -76,17 +75,28 @@ class Game:
 """,
         ]
 
-    def run_game(self):
+    def run_game(self) -> None:
+        print("+++ welcome to the hangman game +++")
         while True:
+            self._show_hangman()
             self._create_board_answer()
 
-    def _get_user_input(self):
-        i = input()
+    def _show_hangman(self):
+        print(self.stages[self.status])
+
+    def _get_user_input(self) -> None:
+        i = input("choose a word: ")
         if i in self.answer:
             self.letters.add(i)
+        else:
+            self.status -= 1
 
-    def _create_base_board(self):
-        board = ''
+        if self.status == -1:
+            print("you lost")
+            exit()
+
+    def _create_base_board(self) -> str:
+        board = ""
         for letter in self.answer:
             if letter in self.letters:
                 board += f"{letter} "
@@ -95,11 +105,10 @@ class Game:
 
         return board
 
-    def _create_board_answer(self):
-        self._get_user_input()
+    def _create_board_answer(self) -> None:
         board = self._create_base_board()
         print(board)
+        self._get_user_input()
 
 
 Game().run_game()
-
