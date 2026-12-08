@@ -93,6 +93,7 @@ class Game:
 
         if self.status == -1:
             print("you lost")
+            print(f"answer: {self.answer}")
             exit()
 
     def _create_base_board(self) -> str:
@@ -110,5 +111,5 @@ class Game:
         print(board)
         self._get_user_input()
 
-
-Game().run_game()
+if __name__ == "__main__":
+    Game().run_game()
