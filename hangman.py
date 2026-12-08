@@ -79,7 +79,10 @@ class Game:
         print("+++ welcome to the hangman game +++")
         while True:
             self._show_hangman()
-            self._create_board_answer()
+            if _win:
+                print("you won")
+                break
+            self._create_board_answer():
 
     def _show_hangman(self):
         print(self.stages[self.status])
@@ -95,6 +98,13 @@ class Game:
             print("you lost")
             print(f"answer: {self.answer}")
             exit()
+    
+
+    def _win(self):
+        for letter in self.letters:
+            if letter in self.answer and len(self.letters) == len(self.answer):
+                return True
+            return False
 
     def _create_base_board(self) -> str:
         board = ""
