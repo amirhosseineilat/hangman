@@ -9,6 +9,7 @@ class Game:
         self.letters = set()
         self.status = 6
 
+        self.memory = set()
         self.stages = [
             r"""
   +---+
@@ -79,30 +80,34 @@ class Game:
         print("+++ welcome to the hangman game +++")
         while True:
             self._show_hangman()
-            if _win:
+            print("used letters: ",self.memory)
+            if self._win():
                 print("you won")
                 break
-            self._create_board_answer():
+            self._create_board_answer()
 
     def _show_hangman(self):
         print(self.stages[self.status])
 
     def _get_user_input(self) -> None:
-        i = input("choose a word: ")
+        i = input("choose a letter: ")
         if i in self.answer:
             self.letters.add(i)
         else:
+            self.memory.add(i)
             self.status -= 1
 
-        if self.status == -1:
+        if self.status ==  0:
+            print(self.stages[0])
             print("you lost")
             print(f"answer: {self.answer}")
             exit()
-    
 
     def _win(self):
         for letter in self.letters:
-            if letter in self.answer and len(self.letters) == len(self.answer):
+            if (letter in self.answer
+                and 
+                len(self.letters) == len(self.answer)):
                 return True
             return False
 
@@ -120,6 +125,7 @@ class Game:
         board = self._create_base_board()
         print(board)
         self._get_user_input()
+
 
 if __name__ == "__main__":
     Game().run_game()
